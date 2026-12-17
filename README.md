@@ -1,13 +1,18 @@
-# Vision-based-mobile-robot-manipulator
-# Mobile Robotic Manipulator for Autonomous Pick-and-Place Operations
+# Vision-Based Mobile Robot Manipulator
 
-Youtube video: https://youtu.be/Lwo3m_VK7_s 
+<p align="center">
+  <img src="robot.png" width="650" alt="Mobile Robotic Manipulator">
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/Lwo3m_VK7_s">
+    <strong>▶ Watch Project Demonstration on YouTube</strong>
+  </a>
+</p>
 
 An integrated mobile robotic system that combines computer vision, robotic manipulation, inverse kinematics, and autonomous navigation to detect, collect, transport, and place objects.
 
-<p align="center">
-  <img src="robot.jpg" width="600" alt="Mobile Robotic Manipulator">
-</p>
+---
 
 ## Overview
 
@@ -17,10 +22,10 @@ The developed system consists of a mobile rover equipped with a three-degree-of-
 
 The Raspberry Pi 5 serves as the main computational platform, running ROS 2, computer vision algorithms, and high-level control applications. An ESP32 microcontroller handles low-level manipulator control and servo actuation. Communication between the Raspberry Pi and ESP32 is established through Bluetooth Classic.
 
-The project brings together several areas of robotics and engineering, including:
+The project combines several areas of robotics and engineering:
 
 - Forward and inverse kinematics.
-- Denavit–Hartenberg (DH) representation.
+- Denavit–Hartenberg (DH) convention.
 - Computer vision and RGB-D perception.
 - Camera-to-robot coordinate transformations.
 - Embedded systems and servo motor control.
@@ -30,29 +35,56 @@ The project brings together several areas of robotics and engineering, including
 
 The objective was not simply to assemble a robotic arm on a mobile platform, but to integrate the different subsystems into a single system where perception, decision-making, navigation, and manipulation work together.
 
+## Robot Design
+
+<p align="center">
+  <img src="robot_front.png" width="600" alt="Front View of the Robot">
+</p>
+
+The robotic platform consists of a mobile rover and a lightweight 3-DOF manipulator mounted on its upper structure.
+
+The manipulator uses three revolute joints to control the position of the end-effector, while an additional servo controls the gripper.
+
+The mobile platform extends the operational workspace of the manipulator, allowing the robot to approach objects that would otherwise be outside the arm's reachable region.
+
+## Hardware Components
+
+| Component | Function |
+|---|---|
+| Raspberry Pi 5 | Main computational platform |
+| ESP32-WROOM-32 | Embedded manipulator controller |
+| Intel RealSense RGB-D Camera | Visual perception and depth estimation |
+| UGV Rover PT Pi5 AI Kit | Mobile robotic platform |
+| Servo Motors (DS3225, MG996R) | Manipulator joint actuation |
+| Gripper Servo | Object grasping and release |
+| ESP32 Expansion Board | Electrical connections and servo integration |
+| DC-DC Power Converter | Voltage regulation for electronic components |
+
+The manipulator uses four servo motors in total: three for the main joints and one for the gripper.
+
+The servo motors are powered through a separate power distribution system rather than directly from the Raspberry Pi.
+
 ---
 
 ## System Architecture
 
 The robot is divided into several interconnected subsystems.
 
-### 1. Computational Platform
+### 1. Computational Platform – Raspberry Pi 5
 
-**Raspberry Pi 5**
+The Raspberry Pi 5 acts as the main computational unit.
 
-The Raspberry Pi 5 acts as the main computational unit. It is responsible for:
+Its responsibilities include:
 
 - Running ROS 2 applications.
-- Processing RGB and depth images from the RealSense camera.
+- Processing RGB and depth images.
 - Executing computer vision algorithms.
 - Calculating inverse kinematics.
 - Generating manipulator movement commands.
 - Controlling the mobile rover.
 - Communicating with the ESP32 through Bluetooth.
 
-### 2. Embedded Control
-
-**ESP32-WROOM-32**
+### 2. Embedded Control – ESP32
 
 The ESP32 handles low-level control of the manipulator.
 
@@ -68,11 +100,9 @@ Its main responsibilities include:
 
 Bluetooth Classic is used for communication, while USB serial communication is also supported for debugging and direct testing.
 
-### 3. Computer Vision
+### 3. Computer Vision – Intel RealSense
 
-**Intel RealSense RGB-D Camera**
-
-The RealSense camera provides both RGB images and depth measurements.
+The Intel RealSense RGB-D camera provides both RGB images and depth measurements.
 
 It is used for:
 
@@ -84,35 +114,9 @@ It is used for:
 
 ### 4. Mobile Platform
 
-**UGV Rover PT Pi5 AI Kit**
-
 The mobile platform provides locomotion and allows the manipulator to operate beyond its fixed mechanical workspace.
 
 The rover receives movement commands from the high-level control software and performs forward movement, turning, stopping, and controlled approach procedures.
-
----
-
-## Hardware Components
-
-The main hardware components used in the project are listed below.
-
-| Component | Quantity | Function |
-|---|---:|---|
-| Raspberry Pi 5 | 1 | Main computational platform |
-| ESP32-WROOM-32 | 1 | Embedded manipulator controller |
-| Intel RealSense RGB-D Camera | 1 | Visual perception and depth estimation |
-| UGV Rover PT Pi5 AI Kit | 1 | Mobile robotic platform |
-| DS3225 Servo Motors | 2 | Shoulder and elbow actuation |
-| MG996R Servo Motor | 1 | Additional manipulator joint |
-| Gripper Servo | 1 | Object grasping and release |
-| ESP32 Expansion Board | 1 | Electrical connections and servo integration |
-| 9V Battery | 1 | ESP32 power supply |
-| Jumper Wires | 12 | Electrical connections |
-| Copper Wire (0.75 mm²) | 1 m | Servo power distribution |
-
-The manipulator uses three main revolute joints and one additional servo for the gripper.
-
-**Note:** The electrical power system and servo supply requirements must be considered separately from the Raspberry Pi power supply. The servo motors require an appropriate external power source capable of providing their combined current demand.
 
 ---
 
@@ -130,12 +134,12 @@ The manipulator is modelled as a two-link planar mechanism mounted on a rotating
 
 | Parameter | Value | Description |
 |---|---:|---|
-| a₂ | 175 mm | First link length |
-| a₃ | 190.80 mm | Second link length |
-| g | 85 mm | Vertical base offset |
-| θ₁ | Variable | Base joint angle |
-| θ₂ | Variable | Shoulder joint angle |
-| θ₃ | Variable | Elbow joint angle |
+| $a_2$ | 175 mm | First link length |
+| $a_3$ | 190.80 mm | Second link length |
+| $g$ | 85 mm | Vertical base offset |
+| $\theta_1$ | Variable | Base joint angle |
+| $\theta_2$ | Variable | Shoulder joint angle |
+| $\theta_3$ | Variable | Elbow joint angle |
 
 ### Inverse Kinematics
 
@@ -145,51 +149,51 @@ The calculation is performed geometrically.
 
 First, the base rotation is calculated:
 
-\[
+$$
 \theta_1 = \operatorname{atan2}(p_y,p_x)
-\]
+$$
 
 The radial and vertical distances relative to the shoulder joint are:
 
-\[
+$$
 r = \sqrt{p_x^2+p_y^2}
-\]
+$$
 
-\[
+$$
 z = p_z-g
-\]
+$$
 
 The distance between the shoulder joint and the target is:
 
-\[
+$$
 L = \sqrt{r^2+z^2}
-\]
+$$
 
 Using the cosine rule:
 
-\[
+$$
 D_2 = \frac{L^2+a_2^2-a_3^2}{2La_2}
-\]
+$$
 
-\[
+$$
 D_3 = \frac{L^2-a_2^2-a_3^2}{2a_2a_3}
-\]
+$$
 
 The remaining joint angles are calculated as:
 
-\[
+$$
 \theta_2 =
 \operatorname{atan2}(z,r)
 +
 \operatorname{atan2}
 \left(\sqrt{1-D_2^2},D_2\right)
-\]
+$$
 
-\[
+$$
 \theta_3 =
 \operatorname{atan2}
 \left(-\sqrt{1-D_3^2},-D_3\right)
-\]
+$$
 
 The implementation checks whether the calculated values are geometrically valid before returning a solution.
 
@@ -199,75 +203,79 @@ Forward kinematics determines the end-effector position using the current joint 
 
 The Cartesian coordinates are:
 
-\[
+$$
 p_x =
 a_2\cos\theta_2\cos\theta_1
 +
 a_3\cos(\theta_2+\theta_3)\cos\theta_1
-\]
+$$
 
-\[
+$$
 p_y =
 a_2\cos\theta_2\sin\theta_1
 +
 a_3\cos(\theta_2+\theta_3)\sin\theta_1
-\]
+$$
 
-\[
+$$
 p_z =
 g+a_2\sin\theta_2
 +a_3\sin(\theta_2+\theta_3)
-\]
+$$
 
 ### Denavit–Hartenberg Representation
 
 The standard Denavit–Hartenberg convention is used to describe the relationship between consecutive coordinate frames.
 
-| Joint | θᵢ | dᵢ | aᵢ | αᵢ |
+| Joint | $\theta_i$ | $d_i$ | $a_i$ | $\alpha_i$ |
 |---|---|---:|---:|---:|
-| 1 | θ₁ | g | 0 | π/2 |
-| 2 | θ₂ | 0 | a₂ | 0 |
-| 3 | θ₃ | 0 | a₃ | 0 |
+| 1 | $\theta_1$ | $g$ | 0 | $\pi/2$ |
+| 2 | $\theta_2$ | 0 | $a_2$ | 0 |
+| 3 | $\theta_3$ | 0 | $a_3$ | 0 |
 
 The complete homogeneous transformation is obtained through:
 
-\[
+$$
 {}^0T_E = {}^0T_1 \, {}^1T_2 \, {}^2T_E
-\]
+$$
 
 ### Workspace and Reachability
 
 The minimum and maximum theoretical distances reachable by the two-link mechanism are:
 
-\[
+$$
 L_{\min}=|a_3-a_2|
-\]
+$$
 
-\[
+$$
 L_{\max}=a_2+a_3
-\]
+$$
 
 For our manipulator:
 
-\[
+$$
 L_{\min}=15.80\text{ mm}
-\]
+$$
 
-\[
+$$
 L_{\max}=365.80\text{ mm}
-\]
+$$
 
 Therefore, the target must satisfy:
 
-\[
+$$
 15.80 \leq L \leq 365.80\text{ mm}
-\]
+$$
 
-This condition is used to reject geometrically unreachable target positions.
+This condition is used to reject geometrically unreachable target positions. The actual workspace is additionally restricted by servo angular limits and mechanical constraints.
 
 ### MATLAB Simulation
 
 The kinematic model was also implemented in MATLAB to visualize manipulator movement.
+
+<p align="center">
+  <img src="kinematics.png" width="650" alt="Manipulator Kinematics and Simulation">
+</p>
 
 The simulation includes:
 
@@ -281,10 +289,10 @@ The simulation includes:
 
 Linear interpolation is used to generate intermediate joint configurations:
 
-\[
+$$
 q(k)=q_{\text{start}}+
 \frac{k}{N}(q_{\text{end}}-q_{\text{start}})
-\]
+$$
 
 The simulation provides a way to verify the mathematical model before applying the calculated configurations to the physical manipulator.
 
@@ -308,23 +316,23 @@ Since the camera and manipulator use different coordinate frames, the detected o
 
 The implemented transformation is:
 
-\[
+$$
 x_R = 1000z_C+100+\Delta x
-\]
+$$
 
-\[
+$$
 y_R = -1000x_C+40+\Delta y
-\]
+$$
 
-\[
+$$
 z_R = -1000y_C+20+\Delta z
-\]
+$$
 
 where:
 
-- \(x_C,y_C,z_C\) are the camera-frame coordinates in metres.
-- \(x_R,y_R,z_R\) are the robot-frame coordinates in millimetres.
-- \(\Delta x,\Delta y,\Delta z\) are adjustable offsets.
+- $x_C,y_C,z_C$ are the camera-frame coordinates in metres.
+- $x_R,y_R,z_R$ are the robot-frame coordinates in millimetres.
+- $\Delta x,\Delta y,\Delta z$ are adjustable offsets.
 
 The transformation accounts for the relative orientation and position of the camera with respect to the robot coordinate frame.
 
@@ -352,10 +360,10 @@ The robot uses visual information to decide whether it should move forward, turn
 
 The robot follows a predefined colour priority:
 
-\[
+$$
 \text{Red} \succ \text{Blue} \succ
 \text{Green} \succ \text{Yellow}
-\]
+$$
 
 Among the available objects belonging to the highest-priority colour, the closest valid object is selected based on its depth coordinate.
 
@@ -425,9 +433,9 @@ The ESP32 firmware is responsible for converting high-level movement commands in
 
 The firmware uses the following libraries:
 
-- `ESP32Servo.h` — servo motor control.
-- `BluetoothSerial.h` — Bluetooth Classic communication.
-- `math.h` — mathematical operations and numerical validation.
+- `ESP32Servo.h` – servo motor control.
+- `BluetoothSerial.h` – Bluetooth Classic communication.
+- `math.h` – mathematical operations and numerical validation.
 
 ### Servo Calibration
 
@@ -435,17 +443,17 @@ The theoretical joint angles are not directly equal to the physical servo positi
 
 Therefore, experimentally determined calibration relationships are applied:
 
-\[
+$$
 \theta_{1,\text{servo}}=\theta_1+90
-\]
+$$
 
-\[
+$$
 \theta_{2,\text{servo}}=180-\theta_2
-\]
+$$
 
-\[
+$$
 \theta_{3,\text{servo}}=180-|\theta_3|
-\]
+$$
 
 Before executing a movement, the firmware checks whether the resulting servo positions are within the permitted interval of 0–180 degrees.
 
@@ -553,8 +561,6 @@ The main limitations identified during development are:
 
 6. **Physical validation:** Software testing verifies important algorithms and control routines, but additional systematic experiments are required to evaluate the accuracy and repeatability of the complete physical system.
 
----
-
 ## Future Improvements
 
 Several improvements could make the system more reliable and extend its capabilities:
@@ -572,15 +578,15 @@ Several improvements could make the system more reliable and extend its capabili
 
 ## Project Demonstration
 
-A demonstration of the developed mobile robotic manipulator is available below.
-
 <p align="center">
-  <a href="YOUR_VIDEO_LINK">
-    <img src="images/demo_thumbnail.png" width="650" alt="Robot demonstration">
+  <a href="https://youtu.be/Lwo3m_VK7_s">
+    <img src="https://img.youtube.com/vi/Lwo3m_VK7_s/hqdefault.jpg" width="650" alt="Mobile Robot Manipulator Demonstration">
   </a>
 </p>
 
-*Click the image to watch the demonstration.*
+<p align="center">
+  <a href="https://youtu.be/Lwo3m_VK7_s">Watch the full demonstration on YouTube</a>
+</p>
 
 ---
 
@@ -596,14 +602,12 @@ This project was developed as a team project at **Kazakh-British Technical Unive
 
 The project involved collaboration across mechanical engineering, electronics, programming, and robotics.
 
----
-
 ## Acknowledgements and References
 
 The project was developed as part of the following university courses:
 
-- Introduction to Robotics and Mechatronics
-- Actuators, Sensors and Signals
+- Introduction to Robotics and Mechatronics.
+- Actuators, Sensors and Signals.
 
 Some of the main technical references used during development:
 
