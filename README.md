@@ -6,7 +6,7 @@ Youtube video: https://youtu.be/Lwo3m_VK7_s
 An integrated mobile robotic system that combines computer vision, robotic manipulation, inverse kinematics, and autonomous navigation to detect, collect, transport, and place objects.
 
 <p align="center">
-  <img src="images/robot.jpg" width="600" alt="Mobile Robotic Manipulator">
+  <img src="robot.jpg" width="600" alt="Mobile Robotic Manipulator">
 </p>
 
 ## Overview
